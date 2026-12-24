@@ -11,7 +11,7 @@ export default function IntroScreen({ onStart, onReadCard }) {
     <main className="intro">
       <div className="wings" aria-hidden="true">ʚɞ</div>
       <h1>Una pequeña visitante tiene un mensaje para ti…</h1>
-      <p>Cuando se abra la cámara, muestra tu palma abierta. Las imágenes se quedan en tu teléfono.</p>
+      <p>Cuando se abra la cámara, muestra tu palma abierta.</p>
       <button className="primary" onClick={onStart}>Abrir el cuento</button>
       <button onClick={onReadCard}>Solo leer la carta</button>
     </main>
