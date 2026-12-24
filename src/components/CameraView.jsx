@@ -109,12 +109,20 @@ export default function CameraView({ onReadCard }) {
   }, [status, detector]);
 
   const failed = errors[status] || (broken && errors.failed);
+  const waking = !failed && hint === 'Despertando a la mariposa…';
+
   return (
     <main className="stage">
       <canvas ref={backdrop} className="backdrop" width="18" height="32" aria-hidden="true" />
       <video ref={video} playsInline muted autoPlay />
       <canvas ref={canvas} className="scene" />
       <div ref={letter} className="letter" aria-hidden="true"><span>♥</span></div>
+      {waking && (
+        <div className="loader" role="status">
+          <div className="ring" aria-hidden="true"><span>ʚɞ</span></div>
+          <p>Despertando a la mariposa…</p>
+        </div>
+      )}
       <nav>
         {!failed && lens.total > 1 && <button className="lilac" onClick={switchCamera}>Cámara {lens.index + 1}/{lens.total}</button>}
         {!failed && <button className="blush" onClick={() => { fly.current?.reset(); setCard(false); setDelivered(false); }}>Reiniciar</button>}
@@ -124,7 +132,7 @@ export default function CameraView({ onReadCard }) {
           <button className="primary" onClick={onReadCard}>Leer la carta sin cámara</button></div>
       ) : !card && (
         <footer>
-          <Instructions text={hint} />
+          {!waking && <Instructions text={hint} />}
           {delivered
             ? <button className="sage" onClick={() => fly.current.deliver()}>Ver la entrega otra vez</button>
             : <button onClick={onReadCard}>Leer la carta sin cámara</button>}

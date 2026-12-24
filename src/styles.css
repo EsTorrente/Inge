@@ -39,3 +39,10 @@ footer{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bo
 @keyframes fade{from{opacity:0}}
 @keyframes float{50%{transform:translateY(-12px) rotate(4deg)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+.loader{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(80%,18rem);display:grid;justify-items:center;gap:1rem;padding:1.5rem;background:#fdf6ecee;border-radius:28px;text-align:center}
+.ring{position:relative;width:96px;height:96px;display:grid;place-items:center}
+.ring:before{content:'';position:absolute;inset:0;border-radius:50%;border:5px solid var(--lilac);border-top-color:var(--rose);animation:spin 1.2s linear infinite}
+.ring span{font-size:3rem;color:var(--rose);animation:flutter .9s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flutter{50%{transform:scaleX(.55)}}
+@media(prefers-reduced-motion:reduce){.ring:before{animation:spin 2.4s linear infinite!important}}
